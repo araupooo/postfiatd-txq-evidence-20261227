@@ -1,0 +1,22 @@
+Clean-clone rerun transcript, 2026-12-27 (local)
+================================================
+
+Source tree committed as 16ff761ea32c0191693675551c1559d254abad78
+(harness, logs, report, index, pin script, workflows, README, ci-evidence;
+this transcript and MANIFEST.sha256 were added in the following commit).
+
+$ git clone -q <pack-txq> /tmp/night27-txq-clean
+$ cd /tmp/night27-txq-clean
+$ EV=evidence/2026-12-27-txq
+$ python3 "$EV/harness/model.py" /tmp/txq-clean.json > /tmp/txq-clean.log
+harness_exit:0
+$ diff "$EV/logs/harness.json" /tmp/txq-clean.json && echo JSON_IDENTICAL
+JSON_IDENTICAL
+$ diff "$EV/logs/harness.log" /tmp/txq-clean.log && echo LOG_IDENTICAL
+LOG_IDENTICAL
+$ tail -2 /tmp/txq-clean.log
+passed 60/60
+digest_sha256 8247194ea7c29ad845349551358d6a1fe33f08d4e36c73110953f343fd5ec440
+
+Result: clean-clone harness output is byte-identical to the recorded
+logs/harness.json and logs/harness.log.
