@@ -45,7 +45,7 @@ jobs:
           git remote add origin https://github.com/postfiatorg/postfiatd.git
           git fetch -q --depth 1 origin 0085a1ff885d6a446369cf73a4430f75af22be55
           git checkout -q FETCH_HEAD
-          "$GITHUB_WORKSPACE/evidence/2026-12-27-txq/scripts/verify-upstream-pin.sh" /tmp/upstream
+          bash "$GITHUB_WORKSPACE/evidence/2026-12-27-txq/scripts/verify-upstream-pin.sh" /tmp/upstream
       - name: Clean clone rerun
         run: |
           set -eu
