@@ -1,0 +1,24 @@
+name: tamper-abort
+# Manual expected-failure check: corrupts a copy of the evidence tree and
+# requires the manifest check to fail. A green run of this workflow means
+# tamper detection worked; the inner sha256sum failure is the expectation.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tamper-must-fail:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tampered manifest check must exit non-zero
+        run: |
+          set -eu
+          cp -r evidence/2026-12-27-txq /tmp/tampered
+          printf 'x' >> /tmp/tampered/logs/harness.json
+          cd /tmp/tampered
+          if sha256sum -c MANIFEST.sha256; then
+            echo "FAIL: tampering was not detected" >&2
+            exit 1
+          fi
+          echo "PASS: tampering detected, manifest check aborted as expected"

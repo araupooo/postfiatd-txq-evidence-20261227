@@ -1,0 +1,58 @@
+name: ci
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Harness rerun, byte-identical output, full digest assert
+        run: |
+          set -eu
+          EV=evidence/2026-12-27-txq
+          python3 "$EV/harness/model.py" /tmp/harness.json > /tmp/harness.log
+          diff "$EV/logs/harness.json" /tmp/harness.json
+          diff "$EV/logs/harness.log" /tmp/harness.log
+          grep -qx "passed 60/60" /tmp/harness.log
+          grep -qx "digest_sha256 8247194ea7c29ad845349551358d6a1fe33f08d4e36c73110953f343fd5ec440" /tmp/harness.log
+          python3 -c "import json;d=json.load(open('/tmp/harness.json'));assert d['passed']==d['total']==60;assert d['digest_sha256']=='8247194ea7c29ad845349551358d6a1fe33f08d4e36c73110953f343fd5ec440'"
+      - name: Manifest check
+        run: |
+          set -eu
+          cd evidence/2026-12-27-txq
+          sha256sum -c MANIFEST.sha256
+      - name: Tamper detection (manifest must reject a modified copy)
+        run: |
+          set -eu
+          cp -r evidence/2026-12-27-txq /tmp/tampered
+          printf 'x' >> /tmp/tampered/REPORT.md
+          cd /tmp/tampered
+          if sha256sum -c MANIFEST.sha256; then
+            echo "tamper NOT detected" >&2
+            exit 1
+          fi
+          echo "tamper detected as expected"
+      - name: Upstream pin anchors, fresh fetch of pinned commit
+        run: |
+          set -eu
+          mkdir -p /tmp/upstream
+          cd /tmp/upstream
+          git init -q
+          git remote add origin https://github.com/postfiatorg/postfiatd.git
+          git fetch -q --depth 1 origin 0085a1ff885d6a446369cf73a4430f75af22be55
+          git checkout -q FETCH_HEAD
+          "$GITHUB_WORKSPACE/evidence/2026-12-27-txq/scripts/verify-upstream-pin.sh" /tmp/upstream
+      - name: Clean clone rerun
+        run: |
+          set -eu
+          git clone -q "$GITHUB_WORKSPACE" /tmp/clean-clone
+          cd /tmp/clean-clone
+          EV=evidence/2026-12-27-txq
+          python3 "$EV/harness/model.py" /tmp/clean-harness.json > /tmp/clean-harness.log
+          diff "$EV/logs/harness.json" /tmp/clean-harness.json
+          diff "$EV/logs/harness.log" /tmp/clean-harness.log
+          cd "$EV" && sha256sum -c MANIFEST.sha256
