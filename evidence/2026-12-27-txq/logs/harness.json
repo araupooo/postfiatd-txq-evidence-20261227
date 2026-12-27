@@ -1,0 +1,488 @@
+{
+  "cases": [
+    {
+      "description": "fee equals base fee",
+      "expected": "256",
+      "id": "FL01",
+      "observed": "256",
+      "pass": true,
+      "stage": "fee-level"
+    },
+    {
+      "description": "fee double base fee",
+      "expected": "512",
+      "id": "FL02",
+      "observed": "512",
+      "pass": true,
+      "stage": "fee-level"
+    },
+    {
+      "description": "zero effective fee paid",
+      "expected": "0",
+      "id": "FL04",
+      "observed": "0",
+      "pass": true,
+      "stage": "fee-level"
+    },
+    {
+      "description": "huge fee saturates at u64 max",
+      "expected": "18446744073709551615",
+      "id": "FL06",
+      "observed": "18446744073709551615",
+      "pass": true,
+      "stage": "fee-level"
+    },
+    {
+      "description": "current equals target, no escalation",
+      "expected": "256",
+      "id": "FE02",
+      "observed": "256",
+      "pass": true,
+      "stage": "escalation"
+    },
+    {
+      "description": "one over target 256",
+      "expected": "129001",
+      "id": "FE03",
+      "observed": "129001",
+      "pass": true,
+      "stage": "escalation"
+    },
+    {
+      "description": "double target quadruples multiplier",
+      "expected": "512000",
+      "id": "FE04",
+      "observed": "512000",
+      "pass": true,
+      "stage": "escalation"
+    },
+    {
+      "description": "triple target, nine times multiplier",
+      "expected": "1152000",
+      "id": "FE05",
+      "observed": "1152000",
+      "pass": true,
+      "stage": "escalation"
+    },
+    {
+      "description": "minimum target 32, one over",
+      "expected": "136125",
+      "id": "FE06",
+      "observed": "136125",
+      "pass": true,
+      "stage": "escalation"
+    },
+    {
+      "description": "sum of first squares at 0x1FFFFF",
+      "expected": "(True, 3074455146595352576)",
+      "id": "ES03",
+      "observed": "(True, 3074455146595352576)",
+      "pass": true,
+      "stage": "series"
+    },
+    {
+      "description": "sum of first squares overflow at 0x200000",
+      "expected": "(False, 18446744073709551615)",
+      "id": "ES04",
+      "observed": "(False, 18446744073709551615)",
+      "pass": true,
+      "stage": "series"
+    },
+    {
+      "description": "series of one over target",
+      "expected": "(True, 1210)",
+      "id": "ES05",
+      "observed": "(True, 1210)",
+      "pass": true,
+      "stage": "series"
+    },
+    {
+      "description": "series of two accumulates escalating levels",
+      "expected": "(True, 2650)",
+      "id": "ES06",
+      "observed": "(True, 2650)",
+      "pass": true,
+      "stage": "series"
+    },
+    {
+      "description": "series of three",
+      "expected": "(True, 4340)",
+      "id": "ES07",
+      "observed": "(True, 4340)",
+      "pass": true,
+      "stage": "series"
+    },
+    {
+      "description": "series reaching overflow bound rejected",
+      "expected": "(False, 18446744073709551615)",
+      "id": "ES08",
+      "observed": "(False, 18446744073709551615)",
+      "pass": true,
+      "stage": "series"
+    },
+    {
+      "description": "empty ledger resets to minimum multiplier",
+      "expected": "128000",
+      "id": "FM01",
+      "observed": "128000",
+      "pass": true,
+      "stage": "metrics"
+    },
+    {
+      "description": "single base-level fee floored at minimum",
+      "expected": "128000",
+      "id": "FM02",
+      "observed": "128000",
+      "pass": true,
+      "stage": "metrics"
+    },
+    {
+      "description": "even count averages middle pair",
+      "expected": "250000",
+      "id": "FM03",
+      "observed": "250000",
+      "pass": true,
+      "stage": "metrics"
+    },
+    {
+      "description": "odd count takes middle element",
+      "expected": "200000",
+      "id": "FM05",
+      "observed": "200000",
+      "pass": true,
+      "stage": "metrics"
+    },
+    {
+      "description": "slow consensus halves large expectation",
+      "expected": "(7500, [])",
+      "id": "FM06",
+      "observed": "(7500, [])",
+      "pass": true,
+      "stage": "metrics"
+    },
+    {
+      "description": "slow consensus clamps at minimum",
+      "expected": "(32, [])",
+      "id": "FM07",
+      "observed": "(32, [])",
+      "pass": true,
+      "stage": "metrics"
+    },
+    {
+      "description": "normal growth: size+20% adopted",
+      "expected": "(360, [360])",
+      "id": "FM09",
+      "observed": "(360, [360])",
+      "pass": true,
+      "stage": "metrics"
+    },
+    {
+      "description": "normal shrink moves 10% toward recent max",
+      "expected": "(486, [360])",
+      "id": "FM10",
+      "observed": "(486, [360])",
+      "pass": true,
+      "stage": "metrics"
+    },
+    {
+      "description": "growth capped by maximumTxnInLedger",
+      "expected": "(300, [360])",
+      "id": "FM12",
+      "observed": "(300, [360])",
+      "pass": true,
+      "stage": "metrics"
+    },
+    {
+      "description": "max size floor is queueSizeMin 2000",
+      "expected": "2000",
+      "id": "QL01",
+      "observed": "2000",
+      "pass": true,
+      "stage": "limits"
+    },
+    {
+      "description": "max size is 20 ledgers of expected",
+      "expected": "5120",
+      "id": "QL02",
+      "observed": "5120",
+      "pass": true,
+      "stage": "limits"
+    },
+    {
+      "description": "isFull at exactly max size",
+      "expected": "True",
+      "id": "QL03",
+      "observed": "True",
+      "pass": true,
+      "stage": "limits"
+    },
+    {
+      "description": "isFull 95 percent threshold",
+      "expected": "True",
+      "id": "QL05",
+      "observed": "True",
+      "pass": true,
+      "stage": "limits"
+    },
+    {
+      "description": "min processing level when full",
+      "expected": "513",
+      "id": "QL07",
+      "observed": "513",
+      "pass": true,
+      "stage": "limits"
+    },
+    {
+      "description": "highest fee first, tie by txID ascending",
+      "expected": "[(1024, 255), (512, 2), (512, 16), (256, 0)]",
+      "id": "OR01",
+      "observed": "[(1024, 255), (512, 2), (512, 16), (256, 0)]",
+      "pass": true,
+      "stage": "ordering"
+    },
+    {
+      "description": "parent hash xor reorders equal-fee ties",
+      "expected": "[(1024, 255), (512, 16), (512, 2), (256, 0)]",
+      "id": "OR02",
+      "observed": "[(1024, 255), (512, 16), (512, 2), (256, 0)]",
+      "pass": true,
+      "stage": "ordering"
+    },
+    {
+      "description": "exactly +25% is not enough",
+      "expected": "False",
+      "id": "RP01",
+      "observed": "False",
+      "pass": true,
+      "stage": "replacement"
+    },
+    {
+      "description": "one level above +25% replaces",
+      "expected": "True",
+      "id": "RP02",
+      "observed": "True",
+      "pass": true,
+      "stage": "replacement"
+    },
+    {
+      "description": "PreviousTxnID never held",
+      "expected": "'telCAN_NOT_QUEUE'",
+      "id": "AD01",
+      "observed": "'telCAN_NOT_QUEUE'",
+      "pass": true,
+      "stage": "admission"
+    },
+    {
+      "description": "LastLedgerSequence inside buffer",
+      "expected": "'telCAN_NOT_QUEUE'",
+      "id": "AD03",
+      "observed": "'telCAN_NOT_QUEUE'",
+      "pass": true,
+      "stage": "admission"
+    },
+    {
+      "description": "LastLedgerSequence at buffer edge held",
+      "expected": "'tesSUCCESS'",
+      "id": "AD04",
+      "observed": "'tesSUCCESS'",
+      "pass": true,
+      "stage": "admission"
+    },
+    {
+      "description": "account at per-account limit 10",
+      "expected": "'telCAN_NOT_QUEUE_FULL'",
+      "id": "AD05",
+      "observed": "'telCAN_NOT_QUEUE_FULL'",
+      "pass": true,
+      "stage": "admission"
+    },
+    {
+      "description": "ticket cannot fill sequence gap at limit",
+      "expected": "'telCAN_NOT_QUEUE_FULL'",
+      "id": "AD07",
+      "observed": "'telCAN_NOT_QUEUE_FULL'",
+      "pass": true,
+      "stage": "admission"
+    },
+    {
+      "description": "gap-filling sequence allowed past limit",
+      "expected": "'tesSUCCESS'",
+      "id": "AD08",
+      "observed": "'tesSUCCESS'",
+      "pass": true,
+      "stage": "admission"
+    },
+    {
+      "description": "blocker alone in empty account queue",
+      "expected": "'tesSUCCESS'",
+      "id": "BL01",
+      "observed": "'tesSUCCESS'",
+      "pass": true,
+      "stage": "blocker"
+    },
+    {
+      "description": "blocker with other queued txs",
+      "expected": "'telCAN_NOT_QUEUE_BLOCKS'",
+      "id": "BL02",
+      "observed": "'telCAN_NOT_QUEUE_BLOCKS'",
+      "pass": true,
+      "stage": "blocker"
+    },
+    {
+      "description": "non-blocker behind queued blocker",
+      "expected": "'telCAN_NOT_QUEUE_BLOCKED'",
+      "id": "BL04",
+      "observed": "'telCAN_NOT_QUEUE_BLOCKED'",
+      "pass": true,
+      "stage": "blocker"
+    },
+    {
+      "description": "fees in flight reach balance",
+      "expected": "'telCAN_NOT_QUEUE_BALANCE'",
+      "id": "BL05",
+      "observed": "'telCAN_NOT_QUEUE_BALANCE'",
+      "pass": true,
+      "stage": "balance"
+    },
+    {
+      "description": "fees in flight reach reserve",
+      "expected": "'telCAN_NOT_QUEUE_BALANCE'",
+      "id": "BL06",
+      "observed": "'telCAN_NOT_QUEUE_BALANCE'",
+      "pass": true,
+      "stage": "balance"
+    },
+    {
+      "description": "higher fee evicts cheapest account tail",
+      "expected": "(300, True)",
+      "id": "FQ01",
+      "observed": "(300, True)",
+      "pass": true,
+      "stage": "full-queue"
+    },
+    {
+      "description": "lower fee rejected, average protects tail",
+      "expected": "(300, False)",
+      "id": "FQ02",
+      "observed": "(300, False)",
+      "pass": true,
+      "stage": "full-queue"
+    },
+    {
+      "description": "single-tx tail uses its own level",
+      "expected": "(100, True)",
+      "id": "FQ03",
+      "observed": "(100, True)",
+      "pass": true,
+      "stage": "full-queue"
+    },
+    {
+      "description": "fee below required stops drain",
+      "expected": "('stop', 10, None)",
+      "id": "AC01",
+      "observed": "('stop', 10, None)",
+      "pass": true,
+      "stage": "accept"
+    },
+    {
+      "description": "fee at required level applies",
+      "expected": "('apply', 10, None)",
+      "id": "AC02",
+      "observed": "('apply', 10, None)",
+      "pass": true,
+      "stage": "accept"
+    },
+    {
+      "description": "tef failure drops with dropPenalty",
+      "expected": "('drop', 10, 'dropPenalty')",
+      "id": "AC03",
+      "observed": "('drop', 10, 'dropPenalty')",
+      "pass": true,
+      "stage": "accept"
+    },
+    {
+      "description": "ter failure keeps tx, decrements retries",
+      "expected": "('keep', 9, None)",
+      "id": "AC05",
+      "observed": "('keep', 9, None)",
+      "pass": true,
+      "stage": "accept"
+    },
+    {
+      "description": "retries exhausted drops with retryPenalty",
+      "expected": "('drop', 0, 'retryPenalty')",
+      "id": "AC06",
+      "observed": "('drop', 0, 'retryPenalty')",
+      "pass": true,
+      "stage": "accept"
+    },
+    {
+      "description": "retryPenalty caps remaining retries to 1",
+      "expected": "('keep', 1, None)",
+      "id": "AC07",
+      "observed": "('keep', 1, None)",
+      "pass": true,
+      "stage": "accept"
+    },
+    {
+      "description": "near-full dropPenalty drops ticket itself",
+      "expected": "'drop-self'",
+      "id": "AC09",
+      "observed": "'drop-self'",
+      "pass": true,
+      "stage": "accept"
+    },
+    {
+      "description": "near-full dropPenalty drops account tail",
+      "expected": "'drop-last-of-account'",
+      "id": "AC10",
+      "observed": "'drop-last-of-account'",
+      "pass": true,
+      "stage": "accept"
+    },
+    {
+      "description": "LastLedgerSequence passed erases, dropPenalty",
+      "expected": "('erase', 'dropPenalty')",
+      "id": "EX01",
+      "observed": "('erase', 'dropPenalty')",
+      "pass": true,
+      "stage": "expiry"
+    },
+    {
+      "description": "LastLedgerSequence in future keeps tx",
+      "expected": "('keep', None)",
+      "id": "EX02",
+      "observed": "('keep', None)",
+      "pass": true,
+      "stage": "expiry"
+    },
+    {
+      "description": "defaults: min 32 target 256 no maximum",
+      "expected": "(32, 256, None, 32)",
+      "id": "CF01",
+      "observed": "(32, 256, None, 32)",
+      "pass": true,
+      "stage": "config"
+    },
+    {
+      "description": "standalone minimum 1000 raises target",
+      "expected": "(1000, 1000, None, 1000)",
+      "id": "CF02",
+      "observed": "(1000, 1000, None, 1000)",
+      "pass": true,
+      "stage": "config"
+    },
+    {
+      "description": "consensus percents clamped to ranges",
+      "expected": "(1000, 100)",
+      "id": "CF04",
+      "observed": "(1000, 100)",
+      "pass": true,
+      "stage": "config"
+    }
+  ],
+  "digest_sha256": "8247194ea7c29ad845349551358d6a1fe33f08d4e36c73110953f343fd5ec440",
+  "model": "synthetic; does not execute postfiatd",
+  "passed": 60,
+  "total": 60
+}

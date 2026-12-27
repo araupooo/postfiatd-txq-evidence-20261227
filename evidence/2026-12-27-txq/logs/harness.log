@@ -1,0 +1,62 @@
+FL01 fee-level PASS expected=256 observed=256
+FL02 fee-level PASS expected=512 observed=512
+FL04 fee-level PASS expected=0 observed=0
+FL06 fee-level PASS expected=18446744073709551615 observed=18446744073709551615
+FE02 escalation PASS expected=256 observed=256
+FE03 escalation PASS expected=129001 observed=129001
+FE04 escalation PASS expected=512000 observed=512000
+FE05 escalation PASS expected=1152000 observed=1152000
+FE06 escalation PASS expected=136125 observed=136125
+ES03 series PASS expected=(True, 3074455146595352576) observed=(True, 3074455146595352576)
+ES04 series PASS expected=(False, 18446744073709551615) observed=(False, 18446744073709551615)
+ES05 series PASS expected=(True, 1210) observed=(True, 1210)
+ES06 series PASS expected=(True, 2650) observed=(True, 2650)
+ES07 series PASS expected=(True, 4340) observed=(True, 4340)
+ES08 series PASS expected=(False, 18446744073709551615) observed=(False, 18446744073709551615)
+FM01 metrics PASS expected=128000 observed=128000
+FM02 metrics PASS expected=128000 observed=128000
+FM03 metrics PASS expected=250000 observed=250000
+FM05 metrics PASS expected=200000 observed=200000
+FM06 metrics PASS expected=(7500, []) observed=(7500, [])
+FM07 metrics PASS expected=(32, []) observed=(32, [])
+FM09 metrics PASS expected=(360, [360]) observed=(360, [360])
+FM10 metrics PASS expected=(486, [360]) observed=(486, [360])
+FM12 metrics PASS expected=(300, [360]) observed=(300, [360])
+QL01 limits PASS expected=2000 observed=2000
+QL02 limits PASS expected=5120 observed=5120
+QL03 limits PASS expected=True observed=True
+QL05 limits PASS expected=True observed=True
+QL07 limits PASS expected=513 observed=513
+OR01 ordering PASS expected=[(1024, 255), (512, 2), (512, 16), (256, 0)] observed=[(1024, 255), (512, 2), (512, 16), (256, 0)]
+OR02 ordering PASS expected=[(1024, 255), (512, 16), (512, 2), (256, 0)] observed=[(1024, 255), (512, 16), (512, 2), (256, 0)]
+RP01 replacement PASS expected=False observed=False
+RP02 replacement PASS expected=True observed=True
+AD01 admission PASS expected='telCAN_NOT_QUEUE' observed='telCAN_NOT_QUEUE'
+AD03 admission PASS expected='telCAN_NOT_QUEUE' observed='telCAN_NOT_QUEUE'
+AD04 admission PASS expected='tesSUCCESS' observed='tesSUCCESS'
+AD05 admission PASS expected='telCAN_NOT_QUEUE_FULL' observed='telCAN_NOT_QUEUE_FULL'
+AD07 admission PASS expected='telCAN_NOT_QUEUE_FULL' observed='telCAN_NOT_QUEUE_FULL'
+AD08 admission PASS expected='tesSUCCESS' observed='tesSUCCESS'
+BL01 blocker PASS expected='tesSUCCESS' observed='tesSUCCESS'
+BL02 blocker PASS expected='telCAN_NOT_QUEUE_BLOCKS' observed='telCAN_NOT_QUEUE_BLOCKS'
+BL04 blocker PASS expected='telCAN_NOT_QUEUE_BLOCKED' observed='telCAN_NOT_QUEUE_BLOCKED'
+BL05 balance PASS expected='telCAN_NOT_QUEUE_BALANCE' observed='telCAN_NOT_QUEUE_BALANCE'
+BL06 balance PASS expected='telCAN_NOT_QUEUE_BALANCE' observed='telCAN_NOT_QUEUE_BALANCE'
+FQ01 full-queue PASS expected=(300, True) observed=(300, True)
+FQ02 full-queue PASS expected=(300, False) observed=(300, False)
+FQ03 full-queue PASS expected=(100, True) observed=(100, True)
+AC01 accept PASS expected=('stop', 10, None) observed=('stop', 10, None)
+AC02 accept PASS expected=('apply', 10, None) observed=('apply', 10, None)
+AC03 accept PASS expected=('drop', 10, 'dropPenalty') observed=('drop', 10, 'dropPenalty')
+AC05 accept PASS expected=('keep', 9, None) observed=('keep', 9, None)
+AC06 accept PASS expected=('drop', 0, 'retryPenalty') observed=('drop', 0, 'retryPenalty')
+AC07 accept PASS expected=('keep', 1, None) observed=('keep', 1, None)
+AC09 accept PASS expected='drop-self' observed='drop-self'
+AC10 accept PASS expected='drop-last-of-account' observed='drop-last-of-account'
+EX01 expiry PASS expected=('erase', 'dropPenalty') observed=('erase', 'dropPenalty')
+EX02 expiry PASS expected=('keep', None) observed=('keep', None)
+CF01 config PASS expected=(32, 256, None, 32) observed=(32, 256, None, 32)
+CF02 config PASS expected=(1000, 1000, None, 1000) observed=(1000, 1000, None, 1000)
+CF04 config PASS expected=(1000, 100) observed=(1000, 100)
+passed 60/60
+digest_sha256 8247194ea7c29ad845349551358d6a1fe33f08d4e36c73110953f343fd5ec440
